@@ -1,0 +1,32 @@
+# ---- .NET ----
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.rsuser
+TestResults/
+
+# ---- IDE ----
+.idea/
+.vscode/
+
+# ---- Flutter / Dart ----
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+**/build/
+**/android/.gradle/
+**/android/local.properties
+**/ios/Flutter/Generated.xcconfig
+**/windows/flutter/ephemeral/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# NAPOMENA: .env se NAMJERNO ne ignorise (upute za predaju traze da bude u repozitoriju).
+# NAPOMENA: fit-build-*.zip (i .z01, .z02...) se NAMJERNO commituje (build za predaju).
