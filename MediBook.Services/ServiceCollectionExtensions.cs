@@ -12,6 +12,7 @@ using MediBook.Services.Cities;
 using MediBook.Services.DocumentTypes;
 using MediBook.Services.Specializations;
 using MediBook.Services.Doctors;
+using MediBook.Services.Appointments;
 
 namespace MediBook.Services;
 
@@ -32,6 +33,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IAppointmentStatusService, AppointmentStatusService>();
         services.AddScoped<IDoctorService, DoctorService>();
         services.AddScoped<IDoctorScheduleService, DoctorScheduleService>();
+        services.AddScoped<IAppointmentService, AppointmentService>();
         services.AddScoped<IAuthService, AuthService>();
 
         return services;

@@ -49,8 +49,14 @@ builder.Services
 // 5) JWT autentifikacija i Swagger s dugmetom Authorize (T-005). Izdavanje tokena dolazi u E2.
 builder.Services.AddMediBookJwt(jwtSettings);
 builder.Services.AddAuthorization();
+builder.Services.AddMediBookAuthorization();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddMediBookSwagger();
+builder.Services.AddMediBookAuthorization();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 
 var app = builder.Build();
 
@@ -67,9 +73,7 @@ if (app.Environment.IsDevelopment())
 // Namjerno NEMA app.UseHttpsRedirection(): upute za predaju traze HTTP pristup API-ju.
 app.UseAuthentication();
 app.UseMiddleware<RequestLoggingMiddleware>();
-builder.Services.AddMediBookAuthorization();
-builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+app.UseAuthorization();
 
 app.MapControllers();
 

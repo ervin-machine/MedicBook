@@ -19,6 +19,7 @@ public class AppointmentConfiguration : IEntityTypeConfiguration<Appointment>
         builder.Property(x => x.Reason).IsRequired().HasMaxLength(500);
         builder.Property(x => x.CancellationReason).HasMaxLength(500);
         builder.Property(x => x.Price).HasPrecision(10, 2);
+        builder.Property<byte[]>("RowVersion").IsRowVersion();
 
         builder.HasOne(x => x.Patient)
             .WithMany()

@@ -20,6 +20,7 @@ public interface IDoctorScheduleService
     Task<DoctorScheduleResponse> UpdateAsync(int doctorId, int scheduleId, DoctorScheduleUpsertRequest request, CancellationToken ct = default);
     Task DeleteAsync(int doctorId, int scheduleId, CancellationToken ct = default);
     Task<List<AvailableSlotResponse>> GetAvailableSlotsAsync(int doctorId, DateOnly date, CancellationToken ct = default);
+    Task<TimeSlot?> FindScheduleSlotAsync(int doctorId, DateTime start, CancellationToken ct = default);
 }
 
 /// <summary>
@@ -127,6 +128,20 @@ public class DoctorScheduleService : IDoctorScheduleService
             .ToList();
     }
 
+    public async Task<TimeSlot> FindScheduleSlotAsync(int doctorId, DateTime start, CancellationToken ct = default)
+    {
+        var date = DateOnly.FromDateTime(start);
+        var dayOfWeek = date.DayOfWeek;
+
+        var intervals = await _db.DoctorSchedules
+            .Where(s => s.DoctorId == doctorId && s.DayOfWeek == dayOfWeek)
+            .Select(s => new ScheduleInterval(s.StartTime, s.EndTime, s.SlotDurationMinutes))
+            .ToListAsync(ct);
+    
+        return SlotCalculator.GetAvailableSlots(date, intervals, [], DateTime.MinValue)
+            .FirstOrDefault(s => s.Start == start);
+    }
+
     // Validacija i pomocne funkcije
     private async Task ApplyAndValidateAsync(DoctorSchedule schedule, DoctorScheduleUpsertRequest request, CancellationToken ct)
     {
@@ -191,4 +206,5 @@ public class DoctorScheduleService : IDoctorScheduleService
     private async Task<DoctorSchedule> FindScheduleAsync(int doctorId, int scheduleId, CancellationToken ct) =>
         await _db.DoctorSchedules.FirstOrDefaultAsync(s => s.Id == scheduleId && s.DoctorId == doctorId, ct)
         ?? throw new NotFoundException("Interval radnog vremena ne postoji.");
+        
 }

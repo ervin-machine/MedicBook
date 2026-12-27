@@ -43,6 +43,7 @@ public class ExceptionMiddleware
             NotFoundException e => (StatusCodes.Status404NotFound, new ErrorResponse { Message = e.Message }),
             UnauthorizedException e => (StatusCodes.Status401Unauthorized, new ErrorResponse { Message = e.Message }),
             ForbiddenException e => (StatusCodes.Status403Forbidden, new ErrorResponse { Message = e.Message }),
+            ConflictException e => (StatusCodes.Status409Conflict, new ErrorResponse { Message = e.Message }),
             UserException e => (StatusCodes.Status400BadRequest, new ErrorResponse { Message = e.Message }),
             _ => (StatusCodes.Status500InternalServerError, new ErrorResponse { Message = "Došlo je do neočekivane greške. Pokušajte ponovo." })
         };

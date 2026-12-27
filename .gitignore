@@ -27,6 +27,4 @@ TestResults/
 # ---- OS ----
 .DS_Store
 Thumbs.db
-
-# NAPOMENA: .env se NAMJERNO ne ignorise (upute za predaju traze da bude u repozitoriju).
-# NAPOMENA: fit-build-*.zip (i .z01, .z02...) se NAMJERNO commituje (build za predaju).
+.env
