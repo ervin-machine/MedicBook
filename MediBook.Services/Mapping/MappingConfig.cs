@@ -46,5 +46,31 @@ public class MappingConfig : IRegister
         config.NewConfig<AppointmentStatusHistory, AppointmentStatusHistoryResponse>()
             .Map(dest => dest.ChangedByName,
                  src => src.ChangedByUser != null ? src.ChangedByUser.FirstName + " " + src.ChangedByUser.LastName : null);
+        
+        // ---- Medicinski zapisi i recepti ----
+        config.NewConfig<MedicalRecord, MedicalRecordResponse>()
+            .Map(dest => dest.PatientName, src => src.Patient.User.FirstName + " " + src.Patient.User.LastName)
+            .Map(dest => dest.DoctorName, src => src.Doctor.User.FirstName + " " + src.Doctor.User.LastName)
+            .Map(dest => dest.SpecializationName, src => src.Doctor.Specialization.Name)
+            .Map(dest => dest.AppointmentStartTime, src => src.Appointment != null ? src.Appointment.StartTime : (DateTime?)null)
+            .Map(dest => dest.PrescriptionCount, src => src.Prescriptions.Count);
+
+        // Items se mapiraju sami: PrescriptionItem -> PrescriptionItemResponse imaju ista imena polja.
+        config.NewConfig<Prescription, PrescriptionResponse>()
+            .Map(dest => dest.PatientName, src => src.Patient.User.FirstName + " " + src.Patient.User.LastName)
+            .Map(dest => dest.DoctorName, src => src.Doctor.User.FirstName + " " + src.Doctor.User.LastName);
+    
+    
+        // ---- Dokumenti ----
+        // DocumentTypeName: flattening (DocumentType.Name). Sadrzaj fajla (Content) se NE dira.
+        config.NewConfig<Document, DocumentResponse>()
+            .Map(dest => dest.PatientName, src => src.Patient.User.FirstName + " " + src.Patient.User.LastName)
+            .Map(dest => dest.IsIdentityDocument, src => src.DocumentType.IsIdentityDocument)
+            .Map(dest => dest.UploadedByName, src => src.UploadedByUser.FirstName + " " + src.UploadedByUser.LastName)
+            .Map(dest => dest.VerifiedByName,
+                 src => src.VerifiedByUser != null ? src.VerifiedByUser.FirstName + " " + src.VerifiedByUser.LastName : null);
+        
+        config.NewConfig<PatientInsurance, PatientInsuranceResponse>()
+            .Map(dest => dest.PatientName, src => src.Patient.User.FirstName + " " + src.Patient.User.LastName);
     }
 }
