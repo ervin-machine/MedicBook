@@ -1,7 +1,8 @@
 using Mapster;
-using MediBook.Model.Requests;
-using MediBook.Model.Responses;
-using MediBook.Services.Database.Entities;
+using MedicBook.Model.Requests;
+using MedicBook.Model.Responses;
+using MedicBook.Services.Database.Entities;
+using MedicBook.Model.Enums;
 
 namespace MediBook.Services.Mapping;
 
@@ -40,6 +41,10 @@ public class MappingConfig : IRegister
             .Map(dest => dest.DoctorOfficeAddress, src => src.Doctor.OfficeAddress)
             .Map(dest => dest.DoctorCityName, src => src.Doctor.City.Name)
             .Map(dest => dest.MedicalRecordId, src => src.MedicalRecord != null ? src.MedicalRecord.Id : (int?)null)
+            .Map(dest => dest.PaymentStatus,
+                 src => src.Payments.OrderByDescending(p => p.CreatedAt).Select(p => (PaymentStatus?)p.Status).FirstOrDefault())
+            .Map(dest => dest.PaymentFailureMessage,
+                 src => src.Payments.OrderByDescending(p => p.CreatedAt).Select(p => p.FailureMessage).FirstOrDefault())
             .Map(dest => dest.History, src => src.StatusHistory.OrderBy(h => h.ChangedAt));
 
         // OldStatusName, NewStatusName i NewStatusColorHex: flattening iz OldStatus/NewStatus.
@@ -72,5 +77,11 @@ public class MappingConfig : IRegister
         
         config.NewConfig<PatientInsurance, PatientInsuranceResponse>()
             .Map(dest => dest.PatientName, src => src.Patient.User.FirstName + " " + src.Patient.User.LastName);
+
+        // ---- Recenzije ----
+        config.NewConfig<Review, ReviewResponse>()
+            .Map(dest => dest.DoctorName, src => src.Doctor.User.FirstName + " " + src.Doctor.User.LastName)
+            .Map(dest => dest.PatientDisplayName,
+                 src => src.Patient.User.FirstName + " " + src.Patient.User.LastName.Substring(0, 1) + ".");
     }
 }

@@ -1,7 +1,7 @@
-using MediBook.API.Auth;
-using MediBook.Model.Requests.Auth;
-using MediBook.Model.Responses;
-using MediBook.Services.Auth;
+using MedicBook.API.Auth;
+using MedicBook.Model.Requests.Auth;
+using MedicBook.Model.Responses;
+using MedicBook.Services.Auth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

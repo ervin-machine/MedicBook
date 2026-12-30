@@ -1,22 +1,26 @@
 using Mapster;
 using MapsterMapper;
-using MediBook.Services.Auth;
-using MediBook.Services.Countries;
-using MediBook.Services.Database;
-using MediBook.Services.Database.Entities;
+using MedicBook.Services.Auth;
+using MedicBook.Services.Countries;
+using MedicBook.Services.Database;
+using MedicBook.Services.Database.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
-using MediBook.Services.AppointmentStatuses;
-using MediBook.Services.BloodTypes;
-using MediBook.Services.Cities;
-using MediBook.Services.DocumentTypes;
-using MediBook.Services.Specializations;
-using MediBook.Services.Doctors;
-using MediBook.Services.Appointments;
-using MediBook.Services.MedicalRecords;
-using MediBook.Services.Prescriptions;
-using MediBook.Services.Documents;
-using MediBook.Services.PatientInsurances;
+using MedicBook.Services.AppointmentStatuses;
+using MedicBook.Services.BloodTypes;
+using MedicBook.Services.Cities;
+using MedicBook.Services.DocumentTypes;
+using MedicBook.Services.Specializations;
+using MedicBook.Services.Doctors;
+using MedicBook.Services.Appointments;
+using MedicBook.Services.MedicalRecords;
+using MedicBook.Services.Prescriptions;
+using MedicBook.Services.Documents;
+using MedicBook.Services.PatientInsurances;
+using MedicBook.Services.Payments;
+using MedicBook.Services.Reviews;
+using MedicBook.Services.Messaging;
+using MedicBook.Services.Notifications;
 
 namespace MediBook.Services;
 
@@ -43,6 +47,10 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IPrescriptionService, PrescriptionService>();
         services.AddScoped<IDocumentService, DocumentService>();
         services.AddScoped<IPatientInsuranceService, PatientInsuranceService>();
+        services.AddScoped<IPaymentService, PaymentService>();
+        services.AddScoped<IReviewService, ReviewService>();
+        services.AddSingleton<IMessagePublisher, RabbitMqPublisher>();
+        services.AddScoped<IAppointmentNotifier, AppointmentNotifier>();
         services.AddScoped<IAuthService, AuthService>();
 
         return services;

@@ -1,5 +1,5 @@
-using MediBook.Model.SearchObjects;
-using MediBook.Services.Interfaces;
+using MedicBook.Model.SearchObjects;
+using MedicBook.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MediBook.API.Controllers;

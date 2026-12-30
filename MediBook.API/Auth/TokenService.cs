@@ -1,8 +1,8 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using MediBook.API.Extensions;
-using MediBook.Services.Auth;
+using MedicBook.API.Extensions;
+using MedicBook.Services.Auth;
 using Microsoft.IdentityModel.Tokens;
 
 namespace MediBook.API.Auth;

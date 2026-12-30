@@ -1,5 +1,5 @@
-using MediBook.Services.Database;
-using MediBook.Services.Database.Seed;
+using MedicBook.Services.Database;
+using MedicBook.Services.Database.Seed;
 using Microsoft.EntityFrameworkCore;
 
 namespace MediBook.API.Extensions;

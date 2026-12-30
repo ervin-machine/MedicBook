@@ -1,9 +1,9 @@
-using MediBook.Model.Constants;
-using MediBook.Model.Enums;
-using MediBook.Model.Exceptions;
-using MediBook.Model.Requests.Auth;
-using MediBook.Services.Database;
-using MediBook.Services.Database.Entities;
+using MedicBook.Model.Constants;
+using MedicBook.Model.Enums;
+using MedicBook.Model.Exceptions;
+using MedicBook.Model.Requests.Auth;
+using MedicBook.Services.Database;
+using MedicBook.Services.Database.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 

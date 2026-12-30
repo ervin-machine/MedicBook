@@ -1,4 +1,4 @@
-using MediBook.Model.Requests;
+using MedicBook.Model.Requests;
 
 namespace MediBook.API.Models;
 

@@ -1,19 +1,21 @@
 using Mapster;
 using MapsterMapper;
-using MediBook.Model.Constants;
-using MediBook.Model.Enums;
-using MediBook.Model.Exceptions;
-using MediBook.Model.Requests;
-using MediBook.Model.Responses;
-using MediBook.Model.SearchObjects;
-using MediBook.Services.Auth;
-using MediBook.Services.BaseServices;
-using MediBook.Services.Database;
-using MediBook.Services.Database.Entities;
-using MediBook.Services.Doctors;
-using MediBook.Services.Interfaces;
+using MedicBook.Model.Constants;
+using MedicBook.Model.Enums;
+using MedicBook.Model.Exceptions;
+using MedicBook.Model.Requests;
+using MedicBook.Model.Responses;
+using MedicBook.Model.SearchObjects;
+using MedicBook.Services.Auth;
+using MedicBook.Services.BaseServices;
+using MedicBook.Services.Database;
+using MedicBook.Services.Database.Entities;
+using MedicBook.Services.Doctors;
+using MedicBook.Services.Interfaces;
+using MedicBook.Services.Payments;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using MedicBook.Services.Notifications;
 
 namespace MediBook.Services.Appointments;
 
@@ -39,13 +41,18 @@ public class AppointmentService : BaseService<AppointmentResponse, AppointmentSe
 
     private readonly ICurrentUser _currentUser;
     private readonly IDoctorScheduleService _scheduleService;
+    private readonly IPaymentService _paymentService;
+    private readonly IAppointmentNotifier _notifier;
 
     public AppointmentService(MediBookDbContext context, IMapper mapper,
-                            ICurrentUser currentUser, IDoctorScheduleService scheduleService)
+                              ICurrentUser currentUser, IDoctorScheduleService scheduleService,
+                              IPaymentService paymentService, IAppointmentNotifier notifier)
         : base(context, mapper)
     {
         _currentUser = currentUser;
         _scheduleService = scheduleService;
+        _paymentService = paymentService;
+        _notifier = notifier;
     }
 
     // Liste i detalji
@@ -223,6 +230,8 @@ public class AppointmentService : BaseService<AppointmentResponse, AppointmentSe
             throw new ConflictException("Termin je upravo zauzet. Odaberite drugi termin.");
         }
 
+        await _notifier.AppointmentCreatedAsync(appointment.Id, ct);
+
         return await GetDetailsAsync(appointment.Id, ct);
     }
 
@@ -333,6 +342,17 @@ public class AppointmentService : BaseService<AppointmentResponse, AppointmentSe
         {
             // RowVersion se promijenio od ucitavanja: neko drugi je u medjuvremenu izmijenio termin.
             throw new ConflictException("Termin je u međuvremenu izmijenio neko drugi. Osvježite prikaz i pokušajte ponovo.");
+        }
+
+        if (target == AppointmentStatusEnum.Cancelled && appointment.IsPaid)
+        {
+            await _paymentService.RefundAppointmentAsync(appointment.Id, ct);
+        }
+
+        // Odbijanje/otkazivanje od strane doktora ili admina -> email pacijentu s razlogom (T-094).
+        if (target == AppointmentStatusEnum.Cancelled && !_currentUser.IsInRole(Roles.Patient))
+        {
+            await _notifier.AppointmentRejectedAsync(appointment.Id, cleanReason!, ct);
         }
 
         return await GetDetailsAsync(appointment.Id, ct);

@@ -1,5 +1,5 @@
-using MediBook.Model.Enums;
-using MediBook.Services.Database.Entities;
+using MedicBook.Model.Enums;
+using MedicBook.Services.Database.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

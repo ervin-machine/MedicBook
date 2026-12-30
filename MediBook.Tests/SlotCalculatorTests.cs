@@ -1,4 +1,4 @@
-using MediBook.Services.Scheduling;
+using MedicBook.Services.Scheduling;
 
 namespace MediBook.Tests;
 

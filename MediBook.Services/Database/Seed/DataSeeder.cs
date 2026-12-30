@@ -1,7 +1,7 @@
 using System.Text;
-using MediBook.Model.Enums;
-using MediBook.Services.Database.Configurations;
-using MediBook.Services.Database.Entities;
+using MedicBook.Model.Enums;
+using MedicBook.Services.Database.Configurations;
+using MedicBook.Services.Database.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;

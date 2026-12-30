@@ -1,4 +1,4 @@
-using MediBook.Services.Database.Entities;
+using MedicBook.Services.Database.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;

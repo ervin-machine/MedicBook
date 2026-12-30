@@ -1,7 +1,7 @@
-using MediBook.Model.Requests;
-using MediBook.Model.Responses;
-using MediBook.Model.SearchObjects;
-using MediBook.Services.Cities;
+using MedicBook.Model.Requests;
+using MedicBook.Model.Responses;
+using MedicBook.Model.SearchObjects;
+using MedicBook.Services.Cities;
 
 namespace MediBook.API.Controllers;
 

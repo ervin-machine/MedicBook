@@ -1,3 +1,5 @@
+using MedicBook.Model.Enums;
+
 namespace MediBook.Model.Responses;
 
 /// <summary>Stavka liste termina (desktop T-126, mobilna "Moji pregledi" T-147).</summary>
@@ -29,4 +31,10 @@ public class AppointmentResponse
 
     public bool HasReview { get; set; }
     public bool HasMedicalRecord { get; set; }
+
+    /// <summary>Status zadnjeg pokusaja placanja: Pending, Paid, Failed, Refunded. Null ako placanja nije bilo.</summary>
+    public PaymentStatus? PaymentStatus { get; set; }
+
+    /// <summary>Zasto zadnje placanje ili povrat nije uspio (prikazuje se korisniku, T-072).</summary>
+    public string? PaymentFailureMessage { get; set; }
 }

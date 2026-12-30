@@ -1,5 +1,6 @@
-using MediBook.Contracts.Configuration;
-using MediBook.Worker;
+using MedicBook.Contracts.Configuration;
+using MedicBook.Worker;
+using MedicBook.Worker.Email;
 
 // Worker treba RabbitMQ (da prima poruke) i SMTP (da salje emailove).
 EnvSettings.Load();
@@ -16,6 +17,7 @@ builder.Logging.AddSimpleConsole(options =>
 });
 
 builder.Services.AddHostedService<NotificationWorker>();
+builder.Services.AddSingleton<IEmailSender, SmtpEmailSender>();
 
 var host = builder.Build();
 host.Run();

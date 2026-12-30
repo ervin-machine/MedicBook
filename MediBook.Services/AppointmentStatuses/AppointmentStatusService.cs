@@ -1,11 +1,11 @@
 using MapsterMapper;
-using MediBook.Model.Requests;
-using MediBook.Model.Responses;
-using MediBook.Model.SearchObjects;
-using MediBook.Services.BaseServices;
-using MediBook.Services.Database;
-using MediBook.Services.Database.Entities;
-using MediBook.Services.Interfaces;
+using MedicBook.Model.Requests;
+using MedicBook.Model.Responses;
+using MedicBook.Model.SearchObjects;
+using MedicBook.Services.BaseServices;
+using MedicBook.Services.Database;
+using MedicBook.Services.Database.Entities;
+using MedicBook.Services.Interfaces;
 
 namespace MediBook.Services.AppointmentStatuses;
 

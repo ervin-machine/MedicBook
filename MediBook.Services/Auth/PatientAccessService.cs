@@ -1,6 +1,6 @@
-using MediBook.Model.Constants;
-using MediBook.Model.Exceptions;
-using MediBook.Services.Database;
+using MedicBook.Model.Constants;
+using MedicBook.Model.Exceptions;
+using MedicBook.Services.Database;
 using Microsoft.EntityFrameworkCore;
 
 namespace MediBook.Services.Auth;

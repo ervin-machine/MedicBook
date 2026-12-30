@@ -1,4 +1,4 @@
-using MediBook.Model.Requests.Auth;
+using MedicBook.Model.Requests.Auth;
 
 namespace MediBook.Services.Auth;
 

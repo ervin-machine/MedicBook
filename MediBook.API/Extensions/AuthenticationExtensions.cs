@@ -1,6 +1,6 @@
 using System.Security.Claims;
 using System.Text;
-using MediBook.API.Auth;
+using MedicBook.API.Auth;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.IdentityModel.Tokens;

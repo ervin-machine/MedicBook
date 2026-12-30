@@ -1,8 +1,8 @@
-using MediBook.Model.Constants;
-using MediBook.Model.Requests;
-using MediBook.Model.Responses;
-using MediBook.Model.SearchObjects;
-using MediBook.Services.MedicalRecords;
+using MedicBook.Model.Constants;
+using MedicBook.Model.Requests;
+using MedicBook.Model.Responses;
+using MedicBook.Model.SearchObjects;
+using MedicBook.Services.MedicalRecords;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

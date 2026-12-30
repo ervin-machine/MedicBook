@@ -1,12 +1,12 @@
 using MapsterMapper;
-using MediBook.Model.Exceptions;
-using MediBook.Model.Requests;
-using MediBook.Model.Responses;
-using MediBook.Model.SearchObjects;
-using MediBook.Services.BaseServices;
-using MediBook.Services.Database;
-using MediBook.Services.Database.Entities;
-using MediBook.Services.Interfaces;
+using MedicBook.Model.Exceptions;
+using MedicBook.Model.Requests;
+using MedicBook.Model.Responses;
+using MedicBook.Model.SearchObjects;
+using MedicBook.Services.BaseServices;
+using MedicBook.Services.Database;
+using MedicBook.Services.Database.Entities;
+using MedicBook.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace MediBook.Services.Countries;

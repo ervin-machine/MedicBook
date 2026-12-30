@@ -1,7 +1,7 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using MediBook.Model.Exceptions;
-using MediBook.Services.Auth;
+using MedicBook.Model.Exceptions;
+using MedicBook.Services.Auth;
 
 namespace MediBook.API.Auth;
 

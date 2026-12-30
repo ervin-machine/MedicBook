@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using MediBook.Model.Enums;
+using MedicBook.Model.Enums;
 
 namespace MediBook.Model.Requests.Auth;
 

@@ -1,6 +1,6 @@
 using System.Text;
-using MediBook.Model.Exceptions;
-using MediBook.Services.Files;
+using MedicBook.Model.Exceptions;
+using MedicBook.Services.Files;
 
 namespace MediBook.Tests;
 

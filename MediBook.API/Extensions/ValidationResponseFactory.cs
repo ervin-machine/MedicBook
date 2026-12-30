@@ -1,4 +1,4 @@
-using MediBook.Model.Responses;
+using MedicBook.Model.Responses;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MediBook.API.Extensions;

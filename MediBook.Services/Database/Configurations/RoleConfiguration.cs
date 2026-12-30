@@ -1,4 +1,4 @@
-using MediBook.Model.Constants;
+using MedicBook.Model.Constants;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

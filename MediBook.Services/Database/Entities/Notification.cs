@@ -1,4 +1,4 @@
-using MediBook.Model.Enums;
+using MedicBook.Model.Enums;
 
 namespace MediBook.Services.Database.Entities;
 

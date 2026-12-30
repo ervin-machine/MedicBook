@@ -1,12 +1,14 @@
-using MediBook.API.Extensions;
-using MediBook.API.Middleware;
-using MediBook.Contracts.Configuration;
-using MediBook.Services;
-using MediBook.Services.Database;
+using MedicBook.API.Extensions;
+using MedicBook.API.Middleware;
+using MedicBook.Contracts.Configuration;
+using MedicBook.Services;
+using MedicBook.Services.Database;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
-using MediBook.API.Auth;
-using MediBook.Services.Auth;
+using MedicBook.API.Auth;
+using MedicBook.Services.Auth;
+using MedicBook.Services.Payments;
+using MedicBook.API.BackgroundJobs;
 
 // 1) Konfiguracija: ucitaj .env i odmah prekini start ako nesto nedostaje (T-002).
 EnvSettings.Load();
@@ -20,7 +22,7 @@ var jwtSettings = JwtSettings.FromEnvironment();
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 2) Logovanje: jedna linija po poruci, s vremenom i scope-om (TraceId, UserId...) (T-004).
+// 2) Logovanje: jedna linija po poruci, s vremenom i scope-om (TraceId, UserId...).
 builder.Logging.ClearProviders();
 builder.Logging.AddSimpleConsole(options =>
 {
@@ -29,14 +31,21 @@ builder.Logging.AddSimpleConsole(options =>
     options.TimestampFormat = "yyyy-MM-dd HH:mm:ss ";
 });
 
-// 3) Baza: connection string se slaze iz .env; retry za trenutke kad SQL Server jos nije spreman (T-003).
+// 3) Baza: connection string se slaze iz .env; retry za trenutke kad SQL Server jos nije spreman.
 builder.Services.AddDbContext<MediBookDbContext>(options =>
     options.UseSqlServer(EnvSettings.SqlConnectionString(), sql => sql.EnableRetryOnFailure(maxRetryCount: 5)));
 
-// 4) Servisi, kontroleri, jedinstven format validacijskih gresaka (T-004, T-006).
+// 4) Servisi, kontroleri, jedinstven format validacijskih gresaka.
 builder.Services.AddSingleton(jwtSettings);
 builder.Services.AddMediBookServices();
 builder.Services.AddMediBookIdentity();
+// Stripe: kljucevi iz .env, jedan StripeClient za cijelu aplikaciju.
+var stripeSettings = new StripeSettings(
+    EnvSettings.Get("STRIPE_SECRET_KEY"),
+    EnvSettings.Get("STRIPE_PUBLISHABLE_KEY"),
+    EnvSettings.Get("STRIPE_WEBHOOK_SECRET"));
+builder.Services.AddSingleton(stripeSettings);
+builder.Services.AddSingleton<Stripe.IStripeClient>(new Stripe.StripeClient(stripeSettings.SecretKey));
 builder.Services.AddSingleton<ITokenService, TokenService>();
 builder.Services
     .AddControllers()
@@ -46,7 +55,7 @@ builder.Services
     .ConfigureApiBehaviorOptions(options =>
         options.InvalidModelStateResponseFactory = ValidationResponseFactory.Create);
 
-// 5) JWT autentifikacija i Swagger s dugmetom Authorize (T-005). Izdavanje tokena dolazi u E2.
+// 5) JWT autentifikacija i Swagger s dugmetom Authorize. Izdavanje tokena dolazi u E2.
 builder.Services.AddMediBookJwt(jwtSettings);
 builder.Services.AddAuthorization();
 builder.Services.AddMediBookAuthorization();
@@ -57,6 +66,7 @@ builder.Services.AddMediBookSwagger();
 builder.Services.AddMediBookAuthorization();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+builder.Services.AddHostedService<AppointmentReminderJob>();
 
 var app = builder.Build();
 

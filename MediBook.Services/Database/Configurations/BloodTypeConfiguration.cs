@@ -1,4 +1,4 @@
-using MediBook.Services.Database.Entities;
+using MedicBook.Services.Database.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

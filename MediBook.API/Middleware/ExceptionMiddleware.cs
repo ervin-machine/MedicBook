@@ -1,6 +1,6 @@
 using System.Security.Claims;
-using MediBook.Model.Exceptions;
-using MediBook.Model.Responses;
+using MedicBook.Model.Exceptions;
+using MedicBook.Model.Responses;
 
 namespace MediBook.API.Middleware;
 

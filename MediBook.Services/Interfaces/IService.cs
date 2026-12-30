@@ -1,5 +1,5 @@
-using MediBook.Model.Responses;
-using MediBook.Model.SearchObjects;
+using MedicBook.Model.Responses;
+using MedicBook.Model.SearchObjects;
 
 namespace MediBook.Services.Interfaces;
 

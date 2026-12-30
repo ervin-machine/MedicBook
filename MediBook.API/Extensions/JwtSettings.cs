@@ -1,4 +1,4 @@
-using MediBook.Contracts.Configuration;
+using MedicBook.Contracts.Configuration;
 
 namespace MediBook.API.Extensions;
 

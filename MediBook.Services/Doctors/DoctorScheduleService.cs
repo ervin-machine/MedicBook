@@ -1,14 +1,14 @@
 using Mapster;
 using MapsterMapper;
-using MediBook.Model.Constants;
-using MediBook.Model.Enums;
-using MediBook.Model.Exceptions;
-using MediBook.Model.Requests;
-using MediBook.Model.Responses;
-using MediBook.Services.Auth;
-using MediBook.Services.Database;
-using MediBook.Services.Database.Entities;
-using MediBook.Services.Scheduling;
+using MedicBook.Model.Constants;
+using MedicBook.Model.Enums;
+using MedicBook.Model.Exceptions;
+using MedicBook.Model.Requests;
+using MedicBook.Model.Responses;
+using MedicBook.Services.Auth;
+using MedicBook.Services.Database;
+using MedicBook.Services.Database.Entities;
+using MedicBook.Services.Scheduling;
 using Microsoft.EntityFrameworkCore;
 
 namespace MediBook.Services.Doctors;

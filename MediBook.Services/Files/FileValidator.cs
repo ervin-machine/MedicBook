@@ -1,4 +1,4 @@
-using MediBook.Model.Exceptions;
+using MedicBook.Model.Exceptions;
 
 namespace MediBook.Services.Files;
 

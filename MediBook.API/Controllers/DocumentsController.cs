@@ -1,10 +1,10 @@
-using MediBook.API.Models;
-using MediBook.Model.Constants;
-using MediBook.Model.Exceptions;
-using MediBook.Model.Requests;
-using MediBook.Model.Responses;
-using MediBook.Model.SearchObjects;
-using MediBook.Services.Documents;
+using MedicBook.API.Models;
+using MedicBook.Model.Constants;
+using MedicBook.Model.Exceptions;
+using MedicBook.Model.Requests;
+using MedicBook.Model.Responses;
+using MedicBook.Model.SearchObjects;
+using MedicBook.Services.Documents;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

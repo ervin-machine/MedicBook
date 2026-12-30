@@ -1,9 +1,9 @@
 using System.Linq.Expressions;
 using MapsterMapper;
-using MediBook.Model.Exceptions;
-using MediBook.Model.SearchObjects;
-using MediBook.Services.Database;
-using MediBook.Services.Interfaces;
+using MedicBook.Model.Exceptions;
+using MedicBook.Model.SearchObjects;
+using MedicBook.Services.Database;
+using MedicBook.Services.Interfaces;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 

@@ -1,5 +1,5 @@
-using MediBook.Contracts.Configuration;
-using MediBook.Services.Database;
+using MedicBook.Contracts.Configuration;
+using MedicBook.Services.Database;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
